@@ -113,6 +113,25 @@
     display:flex;justify-content:center;align-items:flex-end;
     animation:fadeInUp 0.9s ease 0.35s forwards;opacity:0;
   }
+  .blueprint-panel{
+    position:relative;
+    background-image:radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size:16px 16px;
+    background-position:-4px -4px;
+    padding:18px 6px 4px;
+  }
+  .blueprint-panel .corner{position:absolute;width:14px;height:14px;border-color:var(--gold-light);opacity:0.45;}
+  .blueprint-panel .corner.tl{top:0;left:0;border-top:1px solid;border-left:1px solid;}
+  .blueprint-panel .corner.tr{top:0;right:0;border-top:1px solid;border-right:1px solid;}
+  .blueprint-panel .corner.bl{bottom:0;left:0;border-bottom:1px solid;border-left:1px solid;}
+  .blueprint-panel .corner.br{bottom:0;right:0;border-bottom:1px solid;border-right:1px solid;}
+  .draw-outline{
+    stroke-dasharray:1000;stroke-dashoffset:1000;
+    animation:drawline 1.8s ease 0.5s forwards;
+  }
+  @keyframes drawline{to{stroke-dashoffset:0;}}
+  .beacon-dot{animation:pulseDot 2.4s ease-in-out 1.8s infinite;}
+  @keyframes pulseDot{0%,100%{opacity:1;}50%{opacity:0.35;}}
   .stat-strip{
     display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
     background:rgba(255,255,255,0.08);
@@ -327,26 +346,51 @@
       </div>
       <div>
         <div class="tower-visual">
-          <svg width="220" height="320" viewBox="0 0 220 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="60" y="240" width="100" height="40" fill="rgba(255,255,255,0.04)" stroke="rgba(174,180,189,0.35)"/>
-            <rect x="70" y="20" width="80" height="220" fill="rgba(255,255,255,0.03)" stroke="url(#goldline)"/>
-            <g stroke="rgba(174,180,189,0.28)">
-              <line x1="70" y1="40" x2="150" y2="40"/><line x1="70" y1="58" x2="150" y2="58"/>
-              <line x1="70" y1="76" x2="150" y2="76"/><line x1="70" y1="94" x2="150" y2="94"/>
-              <line x1="70" y1="112" x2="150" y2="112"/><line x1="70" y1="130" x2="150" y2="130"/>
-              <line x1="70" y1="148" x2="150" y2="148"/><line x1="70" y1="166" x2="150" y2="166"/>
-              <line x1="70" y1="184" x2="150" y2="184"/><line x1="70" y1="202" x2="150" y2="202"/>
-              <line x1="70" y1="220" x2="150" y2="220"/>
-            </g>
-            <line x1="110" y1="20" x2="110" y2="4" stroke="var(--gold-light)" stroke-width="2"/>
-            <circle cx="110" cy="4" r="3" fill="var(--gold-light)"/>
-            <rect x="90" y="280" width="40" height="26" fill="rgba(255,255,255,0.05)" stroke="rgba(174,180,189,0.35)" stroke-dasharray="3 3"/>
-            <defs>
-              <linearGradient id="goldline" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#e3c98a"/><stop offset="1" stop-color="#bd9440"/>
-              </linearGradient>
-            </defs>
-          </svg>
+          <div class="blueprint-panel">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <svg width="216" height="330" viewBox="60 70 190 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- top face -->
+              <polygon points="130,110 191,145 147,170 87,135" fill="rgba(227,201,138,0.12)" stroke="rgba(174,180,189,0.4)" stroke-width="1"/>
+              <!-- right face -->
+              <polygon points="130,300 191,335 191,145 130,110" fill="rgba(255,255,255,0.035)" stroke="rgba(174,180,189,0.3)" stroke-width="1"/>
+              <!-- left face (shadow side) -->
+              <polygon points="130,300 87,325 87,135 130,110" fill="rgba(20,24,30,0.22)" stroke="rgba(174,180,189,0.3)" stroke-width="1"/>
+              <!-- floor lines, right face -->
+              <g stroke="rgba(174,180,189,0.22)" stroke-width="1">
+                <line x1="130" y1="277" x2="191" y2="312"/>
+                <line x1="130" y1="254" x2="191" y2="289"/>
+                <line x1="130" y1="232" x2="191" y2="267"/>
+                <line x1="130" y1="209" x2="191" y2="244"/>
+                <line x1="130" y1="186" x2="191" y2="221"/>
+                <line x1="130" y1="163" x2="191" y2="198"/>
+                <line x1="130" y1="140" x2="191" y2="175"/>
+              </g>
+              <!-- floor lines, left face -->
+              <g stroke="rgba(174,180,189,0.16)" stroke-width="1">
+                <line x1="130" y1="277" x2="87" y2="302"/>
+                <line x1="130" y1="254" x2="87" y2="279"/>
+                <line x1="130" y1="232" x2="87" y2="257"/>
+                <line x1="130" y1="209" x2="87" y2="234"/>
+                <line x1="130" y1="186" x2="87" y2="211"/>
+                <line x1="130" y1="163" x2="87" y2="188"/>
+                <line x1="130" y1="140" x2="87" y2="165"/>
+              </g>
+              <!-- animated outline being "drawn" -->
+              <path class="draw-outline" d="M130,300 L191,335 L191,145 L130,110 L87,135 L87,325 Z M130,110 L130,300 M191,145 L147,170 L87,135" stroke="var(--gold-light)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+              <!-- reference beacon -->
+              <line x1="130" y1="110" x2="130" y2="90" stroke="var(--gold-light)" stroke-width="1.4"/>
+              <circle class="beacon-dot" cx="130" cy="86" r="3.5" fill="var(--gold-light)"/>
+              <!-- corner survey marks -->
+              <circle cx="191" cy="145" r="2.6" fill="none" stroke="var(--gold-light)" stroke-width="1" opacity="0.6"/>
+              <circle cx="87" cy="135" r="2.6" fill="none" stroke="var(--gold-light)" stroke-width="1" opacity="0.6"/>
+              <!-- dimension line -->
+              <g stroke="var(--gold-light)" stroke-width="1" opacity="0.55">
+                <line x1="207" y1="145" x2="223" y2="145"/>
+                <line x1="207" y1="335" x2="223" y2="335"/>
+                <line x1="215" y1="148" x2="215" y2="332" stroke-dasharray="3 3"/>
+              </g>
+            </svg>
+          </div>
         </div>
         <div class="stat-strip">
           <div class="stat"><div class="num">68</div><div class="lbl">Unidades habitacionais</div></div>
