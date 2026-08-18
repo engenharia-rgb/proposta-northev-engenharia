@@ -53,8 +53,8 @@
     padding:22px 0;
     border-bottom:1px solid var(--border-soft);
   }
-  .header .wrap{display:flex;align-items:center;justify-content:space-between;}
-  .header img{height:56px;width:auto;}
+  .header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .header img{height:100px;width:auto;}
   .header .meta{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-soft);text-align:right;}
 
   /* ---------- hero ---------- */
@@ -72,20 +72,11 @@
     animation:fadeInUp 0.8s ease forwards;opacity:0;
   }
   .hero-label .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-light);display:inline-block;}
-  .quote-box{
-    border-left:2px solid var(--gold);
-    padding:14px 0 14px 18px;
-    font-size:15px;
-    color:var(--text-onDark-soft);
-    font-style:italic;
-    margin-bottom:28px;
-    animation:fadeInUp 0.8s ease 0.1s forwards;opacity:0;
-  }
   .hero h1{
     font-size:38px;
     color:#fff;
     margin-bottom:20px;
-    animation:fadeInUp 0.8s ease 0.2s forwards;opacity:0;
+    animation:fadeInUp 0.8s ease 0.15s forwards;opacity:0;
   }
   .hero h1 em{
     font-style:normal;
@@ -295,7 +286,7 @@
   @media(min-width:768px){
     body{font-size:17px;}
     .wrap{padding:0 40px;}
-    .header img{height:64px;}
+    .header img{height:120px;}
     .hero{padding:96px 0 84px;}
     .hero-grid{grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
     .hero h1{font-size:52px;}
@@ -325,8 +316,7 @@
     <div class="hero-grid">
       <div>
         <div class="hero-label"><span class="dot"></span> ENGENHARIA ELÉTRICA · SANTO ANDRÉ/SP</div>
-        <div class="quote-box">"Estou com uma demanda para centro de medição e elétrica de uma edificação. Consegue me atender?"</div>
-        <h1>Isso que a Northev pediu é <em>um sistema elétrico inteiro</em>, não três itens de lista.</h1>
+        <h1>Um prédio de <em>18 pavimentos</em> não erra na entrada de energia.</h1>
         <p class="sub">68 unidades habitacionais, 2 subsolos, elevadores, bombas de pressurização e um centro de medição coletiva. A entrada de energia, a distribuição e o SPDA precisam ser decididos juntos — ou a obra decide no improviso, mais tarde e mais caro.</p>
         <div class="hero-cta">
           <a class="btn" href="https://wa.me/5511949930941?text=Ol%C3%A1%21%20Vi%20a%20proposta%20de%20engenharia%20el%C3%A9trica%20do%20residencial%20da%20Rua%20Pirassununga%20e%20quero%20avan%C3%A7ar." target="_blank" rel="noopener">
@@ -372,8 +362,8 @@
 <section class="section white">
   <div class="wrap reveal">
     <div class="eyebrow"><span class="line"></span>O que está por trás do pedido</div>
-    <h2>Um prédio de 18 pavimentos não erra na entrada de energia.</h2>
-    <p class="lead">A pergunta que chegou foi sobre medição e elétrica. Mas um residencial vertical com 68 unidades, dois subsolos e áreas técnicas críticas tem decisões que, se erradas na fase de projeto, aparecem como retrabalho na obra — no pior momento possível para corrigir.</p>
+    <h2>Medição e elétrica são a ponta de um sistema bem maior.</h2>
+    <p class="lead">Um residencial vertical com 68 unidades, dois subsolos e áreas técnicas críticas tem decisões que, se erradas na fase de projeto, aparecem como retrabalho na obra — no pior momento possível para corrigir.</p>
     <div class="diag-list">
       <div class="diag-item">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2v6M12 16v6M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M2 12h6M16 12h6M4.93 19.07l4.24-4.24M14.83 9.17l4.24-4.24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
